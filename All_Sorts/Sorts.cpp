@@ -1,6 +1,24 @@
 #include <iostream>
 using std::cin;
 using std::cout;
+void bubble_sort(int* arr, std::size_t n) {
+	if (arr == nullptr || n < 2) {
+		return;
+	}
+	bool swapped;
+	for (std::size_t i = 0; i < n - 1; ++i) {
+		swapped = false;
+		for (std::size_t j = 0; j < n - i - 1; ++j) {
+			if (arr[j] > arr[j + 1]) {
+				std::swap(arr[j], arr[j + 1]);
+				swapped = true;
+			}
+		}
+		if (!swapped) {
+			break;
+		}
+	}
+}
 void selection_sort(int* arr, int n) {
 	for (int i = 0; i < n; ++i) {
 		int min_el = i;
@@ -26,7 +44,7 @@ void insertion_sort(int* arr, int n) {
 		arr[j + 1] = current_n;
 	}
 }
-void quickSort(int arr[], int low, int high) {
+void quick_sort(int arr[], int low, int high) {
 	if (low >= high) return; 
 
 	int pivot = arr[high]; 
@@ -41,8 +59,8 @@ void quickSort(int arr[], int low, int high) {
 	std::swap(arr[i + 1], arr[high]);
 	int pi = i + 1; 
 
-	quickSort(arr, low, pi - 1);
-	quickSort(arr, pi + 1, high);
+	quick_sort(arr, low, pi - 1);
+	quick_sort(arr, pi + 1, high);
 }
 
 
